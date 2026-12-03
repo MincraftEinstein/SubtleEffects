@@ -1,7 +1,7 @@
 name: Suggestion
 description: Request new features or suggest changes
 title: "[Suggestion]: "
-labels: [ "enhancement" ]
+labels: [ "suggestion" ]
 body:
   - type: markdown
     attributes:
