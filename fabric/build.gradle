@@ -38,8 +38,7 @@ dependencies {
     modCompileOnly "maven.modrinth:immersive-weathering:${fabric_immersive_weathering_version}"
     modCompileOnly("maven.modrinth:lootr:${fabric_lootr_version}")
 
-    // TODO fix
-    compileOnly("maven.modrinth:simple-voice-chat:${fabric_simple_vc_version}")
+    modImplementation(fileTree(project(":fabric").file("libs/voicechat-1.0.0.jar")))
 
     // when testing don't implement this, it's far easier just to go put the mod in the mods folder
     modCompileOnly "maven.modrinth:iris:${fabric_iris_version}"
