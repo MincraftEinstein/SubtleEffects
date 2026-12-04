@@ -3,6 +3,8 @@ package einstein.subtle_effects.util;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import einstein.subtle_effects.init.ModConfigs;
 import einstein.subtle_effects.init.ModParticles;
+import einstein.subtle_effects.util.accesssors.FrustumGetter;
+import einstein.subtle_effects.util.accesssors.ParticleAccessor;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
