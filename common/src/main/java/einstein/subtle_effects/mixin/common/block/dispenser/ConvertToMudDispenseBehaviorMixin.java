@@ -2,10 +2,11 @@ package einstein.subtle_effects.mixin.common.block.dispenser;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import einstein.subtle_effects.networking.clientbound.ClientBoundDispenseBucketPayload;
 import einstein.subtle_effects.networking.PayloadSender;
+import einstein.subtle_effects.networking.clientbound.ClientBoundDispenseBucketPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.ConvertToMudDispenseBehavior;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -19,8 +20,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(targets = "net.minecraft.core.dispenser.DispenseItemBehavior$13")
-public class PotionDispenseItemBehaviorMixin {
+@Mixin(ConvertToMudDispenseBehavior.class)
+public class ConvertToMudDispenseBehaviorMixin {
 
     @WrapOperation(method = "execute", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"))
     private <T extends ParticleOptions> int cancelVanillaParticles(ServerLevel level, T particle, double x, double y, double z, int count, double xOffset, double yOffset, double zOffset, double speed, Operation<Integer> original) {
@@ -41,4 +42,5 @@ public class PotionDispenseItemBehaviorMixin {
             }
         });
     }
+
 }

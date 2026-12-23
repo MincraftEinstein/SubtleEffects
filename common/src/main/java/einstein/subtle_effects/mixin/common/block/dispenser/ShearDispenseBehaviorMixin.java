@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import einstein.subtle_effects.networking.PayloadSender;
 import einstein.subtle_effects.networking.clientbound.ClientBoundSheepShearPayload;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.dispenser.ShearsDispenseItemBehavior;
+import net.minecraft.core.dispenser.ShearDispenseBehavior;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.sheep.Sheep;
@@ -14,14 +14,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(ShearsDispenseItemBehavior.class)
-public class NeoForgeShearsDispenseItemBehaviorMixin {
+@Mixin(ShearDispenseBehavior.class)
+public class ShearDispenseBehaviorMixin {
 
-    // Thank you neoforge ever so much for adding an extra parameter
     @Inject(method = "tryShearEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerLevel;gameEvent(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/Holder;Lnet/minecraft/core/BlockPos;)V"))
-    private static void spawnShearParticles(ServerLevel level, BlockPos pos, ItemStack stack, CallbackInfoReturnable<Boolean> cir, @Local Entity entity) {
+    private static void spawnShearParticles(ServerLevel level, BlockPos pos, ItemStack tool, CallbackInfoReturnable<Boolean> ci0r, @Local(ordinal = 0) Entity entity) {
         if (entity instanceof Sheep sheep) {
             PayloadSender.sendToClientsTracking(level, pos, new ClientBoundSheepShearPayload(sheep.getId()));
         }
     }
+
 }
