@@ -7,12 +7,11 @@
     "client.NeoForgeMultiPlayerGameModeMixin",
     "client.compat.BetterModListModSearchMixin",
     "client.compat.ModListScreenMixin",
-    "client.entity.NeoForgeClientEntityMixin",
-    "client.fluid.FluidTypeMixin"
+    "client.entity.NeoForgeClientEntityMixin"
   ],
   "mixins": [
-    "common.NeoForgeCommonMooshroomMixin",
-    "common.block.dispenser.NeoForgeShearsDispenseItemBehaviorMixin"
+    "client.fluid.IFluidExtensionMixin",
+    "common.NeoForgeCommonMooshroomMixin"
   ],
   "injectors": {
     "defaultRequire": 1

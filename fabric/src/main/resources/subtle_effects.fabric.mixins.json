@@ -11,7 +11,6 @@
     "client.entity.FabricClientEntityMixin"
   ],
   "mixins": [
-    "common.block.dispenser.FabricShearsDispenseItemBehaviorMixin",
     "common.entity.FabricCommonMooshroomMixin"
   ],
   "injectors": {
