@@ -39,7 +39,7 @@ public enum GeyserType implements StringRepresentable {
             ENVIRONMENT.geysers.bubbleGeyserInactiveTime);
 
     public static final Codec<GeyserType> CODEC = StringRepresentable.fromEnum(GeyserType::values);
-    public static final StreamCodec<ByteBuf, GeyserType> STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC);
+    public static final StreamCodec<ByteBuf, GeyserType> STREAM_CODEC = ByteBufCodecs.enumCodec(GeyserType.class, Enum::ordinal);
 
     private final String name;
     public final boolean isNetherOnly;
