@@ -48,7 +48,7 @@ issueTrackerURL="https://github.com/MincraftEinstein/SubtleEffects/issues"
 [[dependencies.subtle_effects]]
     modId = "minecraft"
     type = "required"
-    versionRange = "[${minecraft_version},)"
+    versionRange = "[${minecraft_version}, ${max_minecraft_version})"
     ordering = "NONE"
     side = "BOTH"
 
