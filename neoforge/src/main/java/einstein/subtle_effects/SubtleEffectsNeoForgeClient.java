@@ -30,9 +30,7 @@ public class SubtleEffectsNeoForgeClient {
 
     public SubtleEffectsNeoForgeClient(IEventBus modEventBus) {
         clientSetup();
-        modEventBus.addListener((RegisterParticleProvidersEvent event) ->
-                NeoForgeParticleHelper.PARTICLE_PROVIDERS.forEach(consumer -> consumer.accept(event))
-        );
+        NeoForgeParticleHelper.PARTICLE_PROVIDERS.register(modEventBus);
         modEventBus.addListener((RegisterParticleGroupsEvent event) ->
                 NeoForgeParticleHelper.PARTICLE_GROUPS.forEach(consumer -> consumer.accept(event))
         );
