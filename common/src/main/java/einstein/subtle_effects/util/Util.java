@@ -26,7 +26,6 @@ import net.minecraft.world.entity.monster.Strider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.AbstractCauldronBlock;
@@ -106,14 +105,18 @@ public class Util {
         }
 
         SoundEvent eatSound = null;
-        if (entity instanceof Consumable.OverrideConsumeSound soundOverride) {
-            eatSound = soundOverride.getConsumeSound(stack);
+        var override = entity.getConsumeSoundOverride(stack);
+        if (override.isPresent()) {
+            eatSound = override.get().value();
         }
 
         SoundEvent stackEatSound = null;
         if (stack.has(DataComponents.CONSUMABLE)) {
             // noinspection all
-            stackEatSound = stack.get(DataComponents.CONSUMABLE).sound().value();
+            var sound = stack.get(DataComponents.CONSUMABLE).sound();
+            if (sound.isPresent()) {
+                stackEatSound = sound.get().value();
+            }
         }
 
         if ((eatSound != null && !SoundEvents.GENERIC_EAT.value().equals(eatSound)) && !eatSound.equals(stackEatSound)) {
