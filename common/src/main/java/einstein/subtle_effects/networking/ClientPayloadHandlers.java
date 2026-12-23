@@ -452,7 +452,7 @@ public class ClientPayloadHandlers {
                 }
 
                 level.playLocalSound(copperGolem.getX(), copperGolem.getY(), copperGolem.getZ(),
-                        SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1, 1, false
+                        SoundEvents.HONEYCOMB_WAX_ON.value(), SoundSource.BLOCKS, 1, 1, false
                 );
                 return;
             }
