@@ -33,7 +33,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.*;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.util.profiling.Profiler;
@@ -152,7 +151,7 @@ public class SubtleEffectsClient {
         reloadListeners.add((T) listener);
     }
 
-    public static <T extends SharedSuggestionProvider> void registerClientCommands(CommandDispatcher<T> dispatcher, CommandBuildContext buildContext) {
+    public static <T> void registerClientCommands(CommandDispatcher<T> dispatcher, CommandBuildContext buildContext) {
         Minecraft minecraft = Minecraft.getInstance();
 
         // Particle Args
