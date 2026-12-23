@@ -15,6 +15,6 @@ public class FabricGuiMixin {
 
     @Inject(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Hud;extractDebugOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
     private void init(DeltaTracker deltaTracker, boolean shouldRenderLevel, boolean resourcesLoaded, CallbackInfo ci, @Local GuiGraphicsExtractor graphics) {
-        DebugScreenOverlayRenderer.extract(graphics, deltaTracker);
+        DebugScreenOverlayRenderer.extract(graphics);
     }
 }

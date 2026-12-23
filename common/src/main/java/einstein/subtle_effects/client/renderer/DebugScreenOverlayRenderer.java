@@ -1,13 +1,11 @@
 package einstein.subtle_effects.client.renderer;
 
-import com.google.common.collect.EvictingQueue;
 import einstein.subtle_effects.SubtleEffectsClient;
 import einstein.subtle_effects.mixin.client.particle.ParticleEngineAccessor;
 import einstein.subtle_effects.ticking.tickers.TickerManager;
 import einstein.subtle_effects.ticking.tickers.entity.EntityTicker;
 import einstein.subtle_effects.ticking.tickers.entity.EntityTickerManager;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -23,7 +21,7 @@ import java.util.Map;
 
 public class DebugScreenOverlayRenderer {
 
-    public static void extract(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static void extract(GuiGraphicsExtractor guiGraphics) {
         Minecraft minecraft = Minecraft.getInstance();
         if (!SubtleEffectsClient.DISPLAY_DEBUG_OVERLAY || minecraft.level == null) {
             return;
@@ -32,7 +30,8 @@ public class DebugScreenOverlayRenderer {
         Font font = minecraft.font;
         Map<ParticleRenderType, ParticleGroup<?>> particles = ((ParticleEngineAccessor) minecraft.particleEngine).getParticles();
         ParticleGroup<?> group = particles.get(ParticleRenderType.SINGLE_QUADS);
-        int maxParticlesPerLayer = (group.particles instanceof EvictingQueue<?> queue ? queue.remainingCapacity() + queue.size() : 16384);
+        if (group == null) return;
+        int maxParticlesPerLayer = 16384; // TODO see about fixing this later
         int layers = particles.size();
 
         List<Component> leftLines = new ArrayList<>();

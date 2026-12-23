@@ -18,7 +18,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.client.resources.VanillaClientListeners;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
@@ -63,8 +63,8 @@ public class SubtleEffectsNeoForgeClient {
                 }
             }
         });
-        modEventBus.addListener((RegisterGuiLayersEvent event) ->
-                event.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, SubtleEffects.loc("debug_overlay"), DebugScreenOverlayRenderer::extract)
+        modEventBus.addListener((RegisterHudLayersEvent event) ->
+                event.registerAbove(VanillaHudLayers.CAMERA_OVERLAYS, SubtleEffects.loc("debug_overlay"), DebugScreenOverlayRenderer::extract)
         );
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
             Minecraft minecraft = Minecraft.getInstance();
