@@ -9,31 +9,27 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.Snowball;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableBallProjectile;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Snowball.class)
+@Mixin(ThrowableBallProjectile.class)
 public class SnowballMixin {
-
-    @Unique
-    private final Snowball subtleEffects$me = (Snowball) (Object) this;
 
     @Inject(method = "handleEntityEvent", at = @At("TAIL"))
     private void handleEntityEvent(byte event, CallbackInfo ci) {
-        if (event == EntityEvent.DEATH) {
-            Level level = subtleEffects$me.level();
-            RandomSource random = subtleEffects$me.getRandom();
+        //noinspection ConstantValue
+        if (event == EntityEvent.DEATH && (Object) this instanceof Snowball snowball) {
+            Level level = snowball.level();
+            RandomSource random = snowball.getRandom();
 
             if (ModConfigs.ITEMS.projectiles.snowballPoofsHaveSnowflakes) {
                 for (int i = 0; i < 8; i++) {
                     level.addParticle(ModParticles.SNOW.get(),
-                            subtleEffects$me.getX(),
-                            subtleEffects$me.getY(),
-                            subtleEffects$me.getZ(),
+                            snowball.getX(), snowball.getY(), snowball.getZ(),
                             0, 0, 0
                     );
                 }
@@ -43,18 +39,16 @@ public class SnowballMixin {
             if (volume > 0) {
                 level.playSound(
                         Minecraft.getInstance().player,
-                        subtleEffects$me.getX(),
-                        subtleEffects$me.getY(),
-                        subtleEffects$me.getZ(),
+                        snowball.getX(), snowball.getY(), snowball.getZ(),
                         ModSounds.SNOWBALL_POOF.get(),
-                        subtleEffects$me.getSoundSource(),
+                        snowball.getSoundSource(),
                         volume,
                         Mth.nextFloat(random, 0.7F, 1.2F)
                 );
             }
 
             if (ModConfigs.ITEMS.projectiles.snowballSplatParticles) {
-                ParticleSpawnUtil.spawnProjectileSplat(subtleEffects$me, level, random, ModParticles.SNOWBALL_SPLAT.get());
+                ParticleSpawnUtil.spawnProjectileSplat(snowball, level, random, ModParticles.SNOWBALL_SPLAT.get());
             }
         }
     }
