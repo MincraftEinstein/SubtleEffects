@@ -16,6 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -297,7 +298,7 @@ public class ModBlockTickers {
 
                 for (int i = 0; i < random.nextInt(2); i++) {
                     level.addParticle(
-                            ParticleTypes.BUBBLE_COLUMN_UP,
+                            BubbleColumnUpParticleOptions.HALF_POP,
                             pos.getX() + 0.5 + nextNonAbsDouble(random, 0.125),
                             pos.getY() + 1 + nextNonAbsDouble(random, 0.25),
                             pos.getZ() + 0.5 + nextNonAbsDouble(random, 0.125),

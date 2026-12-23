@@ -5,7 +5,7 @@ import einstein.subtle_effects.util.MathUtil;
 import einstein.subtle_effects.util.ParticleSpawnUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -35,7 +35,7 @@ public class BarrelBlockMixin {
             RandomSource random = level.getRandom();
 
             for (int i = 0; i < 10; i++) {
-                ParticleSpawnUtil.spawnParticlesOnSide(ParticleTypes.BUBBLE_COLUMN_UP, 0.0625F, direction, level, pos, level.getRandom(),
+                ParticleSpawnUtil.spawnParticlesOnSide(BubbleColumnUpParticleOptions.HALF_POP, 0.0625F, direction, level, pos, level.getRandom(),
                         MathUtil.nextDouble(random, 0.3) * direction.getStepX(),
                         MathUtil.nextDouble(random, 0.3) * direction.getStepY(),
                         MathUtil.nextDouble(random, 0.3) * direction.getStepZ()

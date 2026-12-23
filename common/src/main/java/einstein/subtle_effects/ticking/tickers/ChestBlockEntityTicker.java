@@ -6,7 +6,7 @@ import einstein.subtle_effects.util.MathUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -140,7 +140,7 @@ public class ChestBlockEntityTicker extends BlockPosTicker {
                     zSpeed = 0.5 * facing.getStepZ();
                 }
 
-                level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP,
+                level.addParticle(BubbleColumnUpParticleOptions.HALF_POP,
                         pos.getX() + 0.5 + xOffset + MathUtil.nextNonAbsDouble(random, xRandomOffset),
                         pos.getY() + 0.625,
                         pos.getZ() + 0.5 + zOffset + MathUtil.nextNonAbsDouble(random, zRandomOffset),

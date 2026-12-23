@@ -14,7 +14,7 @@ import net.minecraft.client.particle.NoRenderParticle;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -102,7 +102,7 @@ public class SplashEmitter extends NoRenderParticle {
                         int xSign = nextSign(random);
                         int zSign = nextSign(random);
 
-                        level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP,
+                        level.addParticle(BubbleColumnUpParticleOptions.HALF_POP,
                                 x + nextDouble(random, 0.1) * xSign,
                                 random.nextInt(3) == 0 ? Mth.nextDouble(random, entity.getY() + heightModifier, y) : entity.getRandomY(),
                                 z + nextDouble(random, 0.1) * zSign,

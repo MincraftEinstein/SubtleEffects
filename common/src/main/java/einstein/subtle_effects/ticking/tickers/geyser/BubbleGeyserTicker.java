@@ -2,7 +2,7 @@ package einstein.subtle_effects.ticking.tickers.geyser;
 
 import einstein.subtle_effects.util.ClientUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -24,7 +24,7 @@ public class BubbleGeyserTicker extends GeyserTicker {
         }
 
         if (random.nextBoolean()) {
-            level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP,
+            level.addParticle(BubbleColumnUpParticleOptions.HALF_POP,
                     pos.getX() + 0.5 + nextNonAbsDouble(random, 0.1),
                     pos.getY() + 1.1,
                     pos.getZ() + 0.5 + nextNonAbsDouble(random, 0.1),

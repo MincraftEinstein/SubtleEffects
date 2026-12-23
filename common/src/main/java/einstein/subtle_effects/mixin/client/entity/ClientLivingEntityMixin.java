@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import einstein.subtle_effects.init.ModConfigs;
 import einstein.subtle_effects.util.MathUtil;
+import net.minecraft.core.particles.BubbleColumnUpParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
@@ -65,7 +66,7 @@ public abstract class ClientLivingEntityMixin<T extends Entity> extends Entity {
     @Inject(method = "makePoofParticles", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;addParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)V"))
     private void makePoofParticles(CallbackInfo ci) {
         if (isEyeInFluid(FluidTags.WATER) && ENTITIES.underwaterEntityPoofBubbles) {
-            level().addParticle(ParticleTypes.BUBBLE_COLUMN_UP,
+            level().addParticle(BubbleColumnUpParticleOptions.HALF_POP,
                     getRandomX(1), getRandomY(), getRandomZ(1),
                     0, 0, 0
             );
