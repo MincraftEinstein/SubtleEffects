@@ -27,7 +27,7 @@ dependencies {
     compileOnly "maven.modrinth:item-borders:$neoforge_item_borders_version"
     compileOnly "maven.modrinth:endrem:$neoforge_endrem_version"
     compileOnly "maven.modrinth:sodium:$neoforge_sodium_version"
-    compileOnly "maven.modrinth:iris:$neoforge_iris_version"
+    compileOnly "maven.modrinth:iris:$fabric_iris_version"
     compileOnly "maven.modrinth:dyed-flames:$neoforge_dyed_flames_version"
     compileOnly "fuzs.multiloaderdataextensions:multiloaderdataextensions-common:$multiloaderdataextensions_version"
     compileOnly ("fuzs.puzzleslib:puzzleslib-common:$puzzleslib_version") {
