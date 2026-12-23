@@ -10,7 +10,10 @@ import einstein.subtle_effects.particle.option.SheepFluffParticleOptions;
 import einstein.subtle_effects.ticking.tickers.TickerManager;
 import einstein.subtle_effects.ticking.tickers.entity.EntityCauldronTicker;
 import einstein.subtle_effects.ticking.tickers.entity.EntityTickerManager;
-import einstein.subtle_effects.util.*;
+import einstein.subtle_effects.util.ClientUtil;
+import einstein.subtle_effects.util.MathUtil;
+import einstein.subtle_effects.util.ParticleSpawnUtil;
+import einstein.subtle_effects.util.Util;
 import einstein.subtle_effects.util.accesssors.FluidLogicAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
@@ -88,10 +91,12 @@ public class ClientPayloadHandlers {
         if (getBlockDestroyEffectConfig(payload)) {
             BlockPos pos = payload.pos();
             BlockState state = Block.stateById(payload.stateId());
-            SoundType soundType = state.getSoundType();
+            var soundSet = state.getSounds(level);
 
             level.addDestroyBlockEffect(pos, state);
-            level.playLocalSound(pos, soundType.getBreakSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1F) / 2F, soundType.getPitch() * 0.8F, false);
+            soundSet.breakSound().ifPresent((event) ->
+                    level.playLocalSound(pos, event.value(), SoundSource.BLOCKS, (soundSet.volume() + 1F) / 2F, soundSet.pitch() * 0.8F, false)
+            );
         }
     }
 
@@ -154,11 +159,13 @@ public class ClientPayloadHandlers {
         Block block = state.getBlock();
 
         if (BLOCKS.fallingBlocks.onLandSound && !(block instanceof AnvilBlock)) {
-            SoundType soundType = state.getSoundType();
+            var soundSet = state.getSounds(level);
 
-            ClientUtil.playClientSound(pos, soundType.getPlaceSound(), SoundSource.BLOCKS,
-                    (soundType.getVolume() + 1.0F) / 2F,
-                    soundType.getPitch() * 0.8F
+            soundSet.placeSound().ifPresent((event) ->
+                    ClientUtil.playClientSound(pos, event.value(), SoundSource.BLOCKS,
+                            (soundSet.volume() + 1.0F) / 2F,
+                            soundSet.pitch() * 0.8F
+                    )
             );
         }
 

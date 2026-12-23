@@ -14,7 +14,6 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -38,8 +37,10 @@ public class SolidBucketItemMixin {
                 }
 
                 if (ModConfigs.ITEMS.powderSnowBucketBlockPlaceSound) {
-                    SoundType soundType = Blocks.POWDER_SNOW.defaultBlockState().getSoundType();
-                    level.playSound(context.getPlayer(), pos, soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1) / 2, soundType.getPitch() * 0.8F);
+                    var soundSet = Blocks.POWDER_SNOW.defaultBlockState().getSounds(level);
+                    soundSet.placeSound().ifPresent((event) ->
+                            level.playSound(context.getPlayer(), pos, event, SoundSource.BLOCKS, (soundSet.volume() + 1) / 2, soundSet.pitch() * 0.8F)
+                    );
                 }
             }
         }

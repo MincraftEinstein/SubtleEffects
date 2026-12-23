@@ -12,6 +12,7 @@ import einstein.subtle_effects.util.accesssors.FluidLogicAccessor;
 import einstein.subtle_effects.util.ParticleSpawnUtil;
 import einstein.subtle_effects.util.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -19,7 +20,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -33,6 +33,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.function.BooleanSupplier;
 
 import static einstein.subtle_effects.util.MathUtil.nextDouble;
 
@@ -103,16 +105,17 @@ public abstract class ClientEntityMixin implements FluidLogicAccessor {
     }
 
     @Inject(method = "onInsideBlock", at = @At("HEAD"))
-    private void inside(BlockState state, CallbackInfo ci) {
+    private void inside(BlockState state, BooleanSupplier centerInsideBlock, CallbackInfo ci) {
         if (subtleEffects$me.level().isClientSide()) {
             if (ModConfigs.BLOCKS.cobwebMovementSounds) {
                 if (subtleEffects$me.flyDist > subtleEffects$nextCobwebSound && state.is(Blocks.COBWEB)) {
                     if (subtleEffects$lastPos.distanceToSqr(subtleEffects$me.position()) > 0.5) {
                         subtleEffects$nextCobwebSound += 0.5;
                         subtleEffects$lastPos = subtleEffects$me.position();
-
-                        SoundType soundType = state.getSoundType();
-                        ClientUtil.playClientSound(subtleEffects$me, soundType.getStepSound(), subtleEffects$me.getSoundSource(), soundType.getVolume() * 0.15F, soundType.getPitch());
+                        var soundSet = state.getSounds(subtleEffects$me.level());
+                        soundSet.stepSound().ifPresent((event) ->
+                                ClientUtil.playClientSound(subtleEffects$me, event.value(), subtleEffects$me.getSoundSource(), soundSet.volume() * 0.15F, soundSet.pitch())
+                        );
                     }
                 }
             }
