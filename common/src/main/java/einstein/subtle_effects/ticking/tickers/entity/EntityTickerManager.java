@@ -109,7 +109,7 @@ public class EntityTickerManager {
         Player player = Minecraft.getInstance().player;
 
         if (player != null) {
-            if (player.is(entity)) {
+            if (player == entity) {
                 return true;
             }
 
