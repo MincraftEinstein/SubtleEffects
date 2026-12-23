@@ -8,8 +8,8 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
 import net.fabricmc.loader.api.FabricLoader;
@@ -41,7 +41,7 @@ public class SubtleEffectsFabricClient implements ClientModInitializer {
                 registerPlayerRenderLayers(playerRenderer, context).forEach(registrationHelper::register);
             }
         });
-        LevelRenderEvents.BEFORE_GIZMOS.register((LevelRenderContext context)-> {
+        LevelRenderEvents.BEFORE_GIZMOS.register((LevelSubmitContext context)-> {
             LevelRenderState levelState = context.levelState();
             ParticleBoundingBoxesRenderer.extract(levelState, levelState.cameraRenderState);
             ParticleBoundingBoxesRenderer.render(levelState);
