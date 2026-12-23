@@ -5,7 +5,6 @@ import einstein.subtle_effects.compat.CompatHelper;
 import einstein.subtle_effects.compat.EndRemasteredCompat;
 import einstein.subtle_effects.configs.CommandBlockSpawnType;
 import einstein.subtle_effects.configs.ModBlockConfigs;
-import einstein.subtle_effects.mixin.client.block.AmethystClusterBlockAccessor;
 import einstein.subtle_effects.particle.SparkParticle;
 import einstein.subtle_effects.particle.option.PositionParticleOptions;
 import einstein.subtle_effects.util.BlockTickerProvider;
@@ -177,7 +176,8 @@ public class ModBlockTickers {
                 });
         register(state -> state.getBlock() instanceof AmethystClusterBlock, () -> BLOCKS.amethystSparkleSounds,
                 (state, level, pos, random) -> {
-                    if (((AmethystClusterBlockAccessor) state.getBlock()).getHeight() >= 5) {
+                    var defaultShape = state.getBlock().defaultBlockState().getShape(level, pos); //myb cache this later if its a problem
+                    if (defaultShape.max(Direction.Axis.Y) >= 0.3125) { // (1 / 16) * 5 = 0.3125
                         int chance = random.nextInt(100);
                         if (chance <= 5) {
                             if (chance == 0) {
@@ -191,21 +191,17 @@ public class ModBlockTickers {
         register(state -> state.is(Blocks.LARGE_AMETHYST_BUD) || state.is(Blocks.AMETHYST_CLUSTER),
                 () -> BLOCKS.amethystSparkleDisplayType.get() != ModBlockConfigs.AmethystSparkleDisplayType.OFF,
                 (state, level, pos, random) -> {
-                    AmethystClusterBlockAccessor block = (AmethystClusterBlockAccessor) state.getBlock();
-                    float height = block.getHeight();
-
-                    if (height >= 5) {
-                        if (random.nextInt(5) == 0) {
-                            float offset = (block.getAABBOffset() / 16) + 0.0625F;
-                            float pixelHeight = height / 16;
-
-                            level.addParticle(ModParticles.AMETHYST_SPARKLE.get(),
-                                    pos.getX() + 0.5 + nextNonAbsDouble(random, offset),
-                                    pos.getY() + pixelHeight + (pixelHeight / 2),
-                                    pos.getZ() + 0.5 + nextNonAbsDouble(random, offset),
-                                    0, 0, 0
-                            );
-                        }
+                    float height = state.is(Blocks.LARGE_AMETHYST_BUD) ? 5 : 7;
+                    float width = 10f;
+                    if (random.nextInt(5) == 0) {
+                        float offset = (width / 16) + 0.0625F;
+                        float pixelHeight = height / 16;
+                        level.addParticle(ModParticles.AMETHYST_SPARKLE.get(),
+                                pos.getX() + 0.5 + nextNonAbsDouble(random, offset),
+                                pos.getY() + pixelHeight + (pixelHeight / 2),
+                                pos.getZ() + 0.5 + nextNonAbsDouble(random, offset),
+                                0, 0, 0
+                        );
                     }
                 });
         register(Blocks.FLOWERING_AZALEA_LEAVES, () -> BLOCKS.floweringAzaleaPetals, (state, level, pos, random) -> {
