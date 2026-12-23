@@ -27,7 +27,6 @@ public class CompatHelper {
     public static final Supplier<Boolean> IS_ITEM_BORDERS_LOADED = isLoaded(ITEMBORDERS_MOD_ID);
     public static final Supplier<Boolean> IS_LEGENDARY_TOOLTIPS_LOADED = isLoaded("legendarytooltips");
     public static final Supplier<Boolean> IS_END_REMASTERED_LOADED = isLoaded("endrem");
-    public static final Supplier<Boolean> IS_IRIS_LOADED = isLoaded("iris");
     public static final Supplier<Boolean> IS_PARTICLE_EFFECTS_LOADED = Suppliers.memoize(() -> ConfigApiJava.platform().isModLoaded(PARTICLE_EFFECTS_MOD_ID) || ConfigApiJava.platform().isModLoaded(PARTICLE_EFFECTS_MOD_ID_NEW));
     public static final Supplier<Boolean> IS_PARTICLE_RAIN_LOADED = isLoaded(PARTICLE_RAIN_MOD_ID);
     public static final Supplier<Boolean> IS_DYED_FLAMES_LOADED = isLoaded(DYED_FLAMES_MOD_ID);
@@ -37,9 +36,6 @@ public class CompatHelper {
     public static final IntegerProperty JMC_THREE_TIERED_CAKE_BITES = IntegerProperty.create("bites", 0, 15);
 
     public static void init() {
-        if (IS_IRIS_LOADED.get()) {
-            IrisCompat.init();
-        }
     }
 
     private static Supplier<Boolean> isLoaded(String modId) {

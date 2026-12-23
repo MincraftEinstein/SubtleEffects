@@ -1,15 +1,17 @@
 package einstein.subtle_effects.init;
 
 import net.minecraft.client.particle.SingleQuadParticle;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.texture.TextureAtlas;
-
-import static einstein.subtle_effects.init.ModPipelines.BLENDED_PIPELINE;
-import static einstein.subtle_effects.init.ModPipelines.OIT_PARTICLE;
 
 public class ModParticleLayers {
 
     @SuppressWarnings("deprecation")
-    public static final SingleQuadParticle.Layer BLENDED = new SingleQuadParticle.Layer(true, TextureAtlas.LOCATION_PARTICLES, BLENDED_PIPELINE, OIT_PARTICLE);
+    public static final SingleQuadParticle.Layer BLENDED = new SingleQuadParticle.Layer(
+            true,
+            TextureAtlas.LOCATION_PARTICLES,
+            stage -> RenderPipelines.particle(new RenderPipelines.ParticleParameters(ModPipelines.BLENDED, stage))
+    );
 
     public static void init() {
     }
