@@ -36,7 +36,7 @@ public class SlimeTrailParticle extends FlatPlaneParticle {
         }
 
         if (age >= (lifetime / 2)) {
-            alpha = Mth.clamp(alpha - 0.015F, 0, 1);
+            alpha = Math.clamp(alpha - 0.015F, 0, 1);
 
             if (alpha == 0) {
                 remove();

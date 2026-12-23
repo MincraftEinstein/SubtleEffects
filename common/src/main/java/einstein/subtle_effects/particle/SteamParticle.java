@@ -26,7 +26,7 @@ public class SteamParticle extends SmokeParticle {
         super.tick();
 
         if (age >= (lifetime / 3) * 2) {
-            alpha = Mth.clamp(alpha - 0.1F, 0, 1);
+            alpha = Math.clamp(alpha - 0.1F, 0, 1);
         }
     }
 

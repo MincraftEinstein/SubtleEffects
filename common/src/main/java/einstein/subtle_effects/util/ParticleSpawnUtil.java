@@ -209,7 +209,7 @@ public class ParticleSpawnUtil {
         if (boilingConfig && brightness >= BLOCKS.steam.boilingThreshold.get()) {
             level.addParticle(ParticleTypes.BUBBLE,
                     pos.getX() + random.nextDouble(),
-                    Mth.clamp(random.nextDouble(), pos.getY(), pos.getY() + height),
+                    Math.clamp(random.nextDouble(), pos.getY(), pos.getY() + height),
                     pos.getZ() + random.nextDouble(),
                     0, 0, 0
             );

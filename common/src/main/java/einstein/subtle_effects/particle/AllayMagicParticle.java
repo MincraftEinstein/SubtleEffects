@@ -28,7 +28,7 @@ public class AllayMagicParticle extends SingleQuadParticle {
         speedUpWhenYMotionIsBlocked = true;
         setRandomizedColor(this, random, 0.133F, 0.812F, 1);
         setSpriteFromAge(sprites);
-        setAlpha(Mth.clamp(random.nextFloat(), 0.5F, 1));
+        setAlpha(Math.clamp(random.nextFloat(), 0.5F, 1));
     }
 
     @Override
@@ -38,7 +38,7 @@ public class AllayMagicParticle extends SingleQuadParticle {
 
     @Override
     public float getQuadSize(float partialTicks) {
-        return quadSize * Mth.clamp((age + partialTicks) / lifetime * 32, 0, 1);
+        return quadSize * Math.clamp((age + partialTicks) / lifetime * 32, 0, 1);
     }
 
     @Override
