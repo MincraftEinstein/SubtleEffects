@@ -33,7 +33,7 @@ public class StonecutterMenu$2Mixin {
         }
     }
 
-    @Inject(method = "lambda$onTake$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"))
+    @Inject(method = "lambda$onTake$0", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V"))
     private void spawnParticles(Level level, BlockPos pos, CallbackInfo ci) {
         if (subtleEffects$inputStack != null && !subtleEffects$inputStack.isEmpty()) {
             PayloadSender.sendToClientsTracking((ServerLevel) level, pos, new ClientBoundStonecutterUsedPayload(pos, subtleEffects$inputStack));
