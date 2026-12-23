@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public record FluidDefinition(Identifier id, Fluid source, Fluid flowing,
+public record FluidDefinition(Identifier id, Fluid source,
                               Optional<AbstractCauldronBlock> cauldron,
                               Optional<SplashType> splashType, Optional<BucketItem> bucketItem,
                               DropletOptions dropletOptions,
@@ -29,31 +29,29 @@ public record FluidDefinition(Identifier id, Fluid source, Fluid flowing,
         return this == fluidDefinition;
     }
 
-    @SuppressWarnings("deprecation")
     public boolean is(TagKey<Fluid> tag) {
-        return source.is(tag) || flowing.is(tag);
+        return source.defaultFluidState().is(tag);
     }
 
     public boolean is(Fluid fluid) {
-        return fluid == source || fluid == flowing;
+        return fluid == source;
     }
 
     public boolean is(FluidState state) {
         Fluid type = state.getType();
-        return type == source || type == flowing;
+        return type == source;
     }
 
     public boolean is(BlockState state) {
         return cauldron.filter(cauldronBlock -> state.getBlock() == cauldronBlock).isPresent();
     }
 
-    public record Data(Fluid source, Fluid flowing, Optional<AbstractCauldronBlock> cauldron,
+    public record Data(Fluid source, Optional<AbstractCauldronBlock> cauldron,
                        Optional<Identifier> splashTypeId, Optional<BucketItem> bucketItem,
                        DropletOptions dropletOptions, int lightEmission) {
 
         public static final Codec<Data> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 BuiltInRegistries.FLUID.byNameCodec().fieldOf("source").forGetter(Data::source),
-                BuiltInRegistries.FLUID.byNameCodec().fieldOf("flowing").forGetter(Data::flowing),
                 BuiltInRegistries.BLOCK.byNameCodec().comapFlatMap(block -> {
                     if (block instanceof AbstractCauldronBlock cauldron) {
                         return DataResult.success(cauldron);

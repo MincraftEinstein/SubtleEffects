@@ -47,7 +47,7 @@ public class EntityFluidInteractionMixin {
             boolean isEmptyFluid = fluidState.isEmpty();
             Object touchedFluid = isEmptyFluid ? block : fluid;
 
-            if ((subtleEffects$serverLastTouchedFluid instanceof Fluid lastfluid && !fluid.isSame(lastfluid)) || subtleEffects$serverLastTouchedFluid != touchedFluid) {
+            if ((subtleEffects$serverLastTouchedFluid instanceof Fluid lastfluid && !fluidState.is(lastfluid)) || subtleEffects$serverLastTouchedFluid != touchedFluid) {
                 subtleEffects$serverLastTouchedFluid = touchedFluid;
                 boolean isCauldron = block instanceof AbstractCauldronBlockAccessor;
                 if (!isEmptyFluid || (isCauldron && Util.isEntityInsideContent(state, pos, serverPlayer))) {

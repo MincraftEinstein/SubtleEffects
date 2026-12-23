@@ -159,10 +159,9 @@ public class WaterfallTicker extends BlockPosTicker {
         }
 
         FluidState waterfallState = level.getFluidState(waterfallPos);
-        Fluid waterfallFluid = waterfallState.getType();
         FluidState lakeFluidState = level.getFluidState(lakePos);
 
-        if (waterfallFluid.isSame(lakeFluidState.getType()) && lakeFluidState.isSource() && !level.getBlockState(waterfallPos).is(Blocks.BUBBLE_COLUMN)) {
+        if (waterfallState.is(lakeFluidState.getType()) && lakeFluidState.isSource() && !level.getBlockState(waterfallPos).is(Blocks.BUBBLE_COLUMN)) {
             List<Direction> openSides = new ArrayList<>();
 
             for (Direction waterfallDirection : Direction.Plane.HORIZONTAL) {
@@ -197,7 +196,7 @@ public class WaterfallTicker extends BlockPosTicker {
                             continue;
                         }
 
-                        if (waterfallFluid.isSame(level.getFluidState(lakePos.offset(x, 0, z)).getType())) {
+                        if (waterfallState.is(level.getFluidState(lakePos.offset(x, 0, z)).getType())) {
                             surroundedByWater = true;
                         }
                     }
@@ -210,7 +209,7 @@ public class WaterfallTicker extends BlockPosTicker {
                         BlockPos abovePos = waterfallPos.above(20 - i);
                         FluidState aboveFluidState = level.getFluidState(abovePos);
 
-                        if (waterfallFluid.isSame(aboveFluidState.getType())) {
+                        if (waterfallState.is(aboveFluidState.getType())) {
                             distance++;
                         }
                     }

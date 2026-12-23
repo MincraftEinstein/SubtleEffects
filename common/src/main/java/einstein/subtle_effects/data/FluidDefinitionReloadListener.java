@@ -35,12 +35,11 @@ public class FluidDefinitionReloadListener extends SimpleJsonResourceReloadListe
     @Override
     protected Map<Identifier, FluidDefinition.Data> prepare(ResourceManager resourceManager, ProfilerFiller profiler) {
         List<Fluid> sourceFluids = new ArrayList<>();
-        List<Fluid> flowingFluids = new ArrayList<>();
         List<AbstractCauldronBlock> cauldrons = new ArrayList<>();
         List<BucketItem> bucketItems = new ArrayList<>();
         Map<Identifier, FluidDefinition.Data> definitions = super.prepare(resourceManager, profiler);
         Map<Identifier, FluidDefinition.Data> validDefinitions = new HashMap<>();
-        definitions.forEach((id, data) -> validate(id, data, sourceFluids, flowingFluids, cauldrons, bucketItems, validDefinitions));
+        definitions.forEach((id, data) -> validate(id, data, sourceFluids, cauldrons, bucketItems, validDefinitions));
         return validDefinitions;
     }
 
@@ -48,7 +47,6 @@ public class FluidDefinitionReloadListener extends SimpleJsonResourceReloadListe
     protected void apply(Map<Identifier, FluidDefinition.Data> resources, ResourceManager manager, ProfilerFiller profiler) {
         DEFINITIONS.forEach((id, fluidDefinition) -> {
             ((FluidDefinitionAccessor) fluidDefinition.source()).subtleEffects$setFluidDefinition(null);
-            ((FluidDefinitionAccessor) fluidDefinition.flowing()).subtleEffects$setFluidDefinition(null);
             fluidDefinition.cauldron().ifPresent(cauldron -> ((FluidDefinitionAccessor) cauldron).subtleEffects$setFluidDefinition(fluidDefinition));
         });
 
@@ -56,8 +54,7 @@ public class FluidDefinitionReloadListener extends SimpleJsonResourceReloadListe
 
         resources.forEach((id, data) -> {
             Fluid source = data.source();
-            Fluid flowing = data.flowing();
-            FluidDefinition fluidDefinition = new FluidDefinition(id, source, flowing, data.cauldron(),
+            FluidDefinition fluidDefinition = new FluidDefinition(id, source, data.cauldron(),
                     data.splashTypeId().map(splashTypeId -> {
                         SplashType splashType = SplashTypeReloadListener.SPLASH_TYPES.get(splashTypeId);
                         if (splashType != null) {
@@ -71,27 +68,21 @@ public class FluidDefinitionReloadListener extends SimpleJsonResourceReloadListe
             );
 
             ((FluidDefinitionAccessor) source).subtleEffects$setFluidDefinition(fluidDefinition);
-            ((FluidDefinitionAccessor) flowing).subtleEffects$setFluidDefinition(fluidDefinition);
             data.cauldron().ifPresent(cauldron -> ((FluidDefinitionAccessor) cauldron).subtleEffects$setFluidDefinition(fluidDefinition));
             DEFINITIONS.put(id, fluidDefinition);
         });
     }
 
-    private static void validate(Identifier id, FluidDefinition.Data data, List<Fluid> sourceFluids, List<Fluid> flowingFluids, List<AbstractCauldronBlock> cauldrons, List<BucketItem> bucketItems, Map<Identifier, FluidDefinition.Data> definitions) {
+    private static void validate(Identifier id, FluidDefinition.Data data, List<Fluid> sourceFluids, List<AbstractCauldronBlock> cauldrons, List<BucketItem> bucketItems, Map<Identifier, FluidDefinition.Data> definitions) {
         Fluid source = data.source();
-        Fluid flowing = data.flowing();
 
-        if (source.isSame(Fluids.EMPTY) || flowing.isSame(Fluids.EMPTY)) {
+        if (source.equals(Fluids.EMPTY)) {
             LOGGER.error("Fluid definition '{}' has empty fluid(s)", id);
             return;
         }
 
         if (sourceFluids.contains(source)) {
             LOGGER.error("Found duplicate source fluid in fluid definition: '{}'", id);
-            return;
-        }
-        else if (flowingFluids.contains(flowing)) {
-            LOGGER.error("Found duplicate flowing fluid in fluid definition: '{}'", id);
             return;
         }
         else if (data.cauldron().filter(cauldrons::contains).isPresent()) {
@@ -101,15 +92,14 @@ public class FluidDefinitionReloadListener extends SimpleJsonResourceReloadListe
 
         Optional<BucketItem> bucketItem = data.bucketItem();
         if (bucketItem.isPresent()) {
-            Fluid fluid = ((BucketItemAccessor) bucketItem.get()).getContent();
-            if (!fluid.isSame(source) || !fluid.isSame(flowing)) {
+            var fluid = ((BucketItemAccessor) bucketItem.get()).getContent().defaultFluidState();
+            if (!fluid.is(source)) {
                 LOGGER.error("Bucket item contents '{}' does not match fluid definition '{}'", BuiltInRegistries.ITEM.getKey(bucketItem.get()), id);
                 return;
             }
         }
 
         sourceFluids.add(source);
-        flowingFluids.add(flowing);
         data.cauldron().ifPresent(cauldrons::add);
         bucketItem.ifPresent(bucketItems::add);
         definitions.put(id, data);

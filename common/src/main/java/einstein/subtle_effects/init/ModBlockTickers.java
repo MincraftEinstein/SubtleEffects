@@ -32,7 +32,6 @@ import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.material.LavaFluid;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
@@ -92,8 +91,7 @@ public class ModBlockTickers {
             if (!level.getFluidState(pos.above()).isEmpty()) {
                 return;
             }
-
-            ((LavaFluid.Source) Fluids.LAVA).animateTick(level, pos, Fluids.LAVA.defaultFluidState().setValue(BlockStateProperties.FALLING, false), random);
+            Fluids.LAVA.defaultFluidState().animateTick(level, pos, random);
         });
         register(Blocks.BEACON, () -> BLOCKS.beaconParticlesDisplayType.get() != ModBlockConfigs.BeaconParticlesDisplayType.OFF,
                 (state, level, pos, random) -> {

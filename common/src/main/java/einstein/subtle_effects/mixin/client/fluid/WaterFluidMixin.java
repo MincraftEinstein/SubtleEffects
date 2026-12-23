@@ -12,14 +12,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import static einstein.subtle_effects.init.ModConfigs.BLOCKS;
-import static net.minecraft.world.level.material.FlowingFluid.FALLING;
 
 @Mixin(WaterFluid.class)
 public class WaterFluidMixin {
 
     @Inject(method = "animateTick", at = @At("TAIL"))
     private void animateTick(Level level, BlockPos pos, FluidState state, RandomSource random, CallbackInfo ci) {
-        ParticleSpawnUtil.spawnHeatedWaterParticles(level, pos, random, state.getValue(FALLING),
+        ParticleSpawnUtil.spawnHeatedWaterParticles(level, pos, random, state.isFalling(),
                 state.getHeight(level, pos), BLOCKS.steam.steamingWater.get(), BLOCKS.steam.boilingWater.get());
     }
 }

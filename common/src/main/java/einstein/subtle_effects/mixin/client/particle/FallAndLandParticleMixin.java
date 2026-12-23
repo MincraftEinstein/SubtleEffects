@@ -33,7 +33,7 @@ public abstract class FallAndLandParticleMixin extends Particle implements DripP
     @Inject(method = "postMoveUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/DripParticle$FallAndLandParticle;remove()V"))
     private void onRemove(CallbackInfo ci) {
         if (ModConfigs.GENERAL.dropLandSoundVolume.get() > 0 && !subtleEffects$isSilent()) {
-            Supplier<SoundEvent> sound = subtleEffects$fluid.is(FluidTags.LAVA) ? ModSounds.DRIP_LAVA : ModSounds.DRIP_WATER;
+            Supplier<SoundEvent> sound = subtleEffects$fluid.defaultFluidState().is(FluidTags.LAVA) ? ModSounds.DRIP_LAVA : ModSounds.DRIP_WATER;
             level.playLocalSound(x, y, z,
                     sound.get(),
                     SoundSource.BLOCKS,

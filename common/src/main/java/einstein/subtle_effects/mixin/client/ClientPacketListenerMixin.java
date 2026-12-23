@@ -37,7 +37,7 @@ public class ClientPacketListenerMixin {
                     BlockPos currentPos = pos.atY(y);
                     FluidState currentFluidState = level.getFluidState(currentPos);
 
-                    if (fluidState.getType().isSame(currentFluidState.getType())) {
+                    if (fluidState.is(currentFluidState.getType())) {
                         continue;
                     }
 

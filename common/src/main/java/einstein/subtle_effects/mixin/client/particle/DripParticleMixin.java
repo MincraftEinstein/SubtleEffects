@@ -60,7 +60,7 @@ public abstract class DripParticleMixin extends SingleQuadParticle implements Dr
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void init(ClientLevel level, double x, double y, double z, Fluid fluid, TextureAtlasSprite sprite, CallbackInfo ci) {
-        subtleEffects$isLava = type.is(FluidTags.LAVA);
+        subtleEffects$isLava = type.defaultFluidState().is(FluidTags.LAVA);
 
         if (GENERAL.glowingLavaDrops && subtleEffects$isLava) {
             isGlowing = true;
@@ -76,10 +76,12 @@ public abstract class DripParticleMixin extends SingleQuadParticle implements Dr
         double fluidSurface = pos.getY() + fluidHeight + 0.01;
 
         if (fluidHeight > 0 && y <= fluidSurface) {
-            Fluid fluid = fluidState.isEmpty() ? Util.getCauldronFluid(state) : fluidState.getType();
+            if (fluidState.isEmpty()) {
+                fluidState = Util.getCauldronFluid(state).defaultFluidState();
+            }
 
             if (GENERAL.fluidDropsEvaporate.get()) {
-                if ((fluid.is(FluidTags.LAVA) && !subtleEffects$isLava) || (fluid.is(FluidTags.WATER) && subtleEffects$isLava)) {
+                if ((fluidState.is(FluidTags.LAVA) && !subtleEffects$isLava) || (fluidState.is(FluidTags.WATER) && subtleEffects$isLava)) {
                     level.addParticle(ModParticles.STEAM.get(), x, fluidSurface, z, 0, 0, 0);
 
                     if (GENERAL.fluidDropsEvaporationVolume.get() > 0 && !subtleEffects$isSilent) {

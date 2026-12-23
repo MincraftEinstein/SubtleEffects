@@ -1,16 +1,13 @@
 package einstein.subtle_effects.mixin.client.entity;
 
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
-import com.llamalad7.mixinextras.sugar.Local;
 import einstein.subtle_effects.data.FluidDefinition;
 import einstein.subtle_effects.init.ModConfigs;
 import einstein.subtle_effects.init.ModDamageListeners;
 import einstein.subtle_effects.init.ModParticles;
 import einstein.subtle_effects.util.ClientUtil;
-import einstein.subtle_effects.util.accesssors.FluidLogicAccessor;
 import einstein.subtle_effects.util.ParticleSpawnUtil;
 import einstein.subtle_effects.util.Util;
+import einstein.subtle_effects.util.accesssors.FluidLogicAccessor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
@@ -21,6 +18,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidIds;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
@@ -136,18 +135,16 @@ public abstract class ClientEntityMixin implements FluidLogicAccessor {
         subtleEffects$getFluidDefinitionHeight().clear();
     }
 
-    @Definition(id = "inWater", local = @Local(type = boolean.class, name = "inWater"))
-    @Expression("inWater")
-    @Inject(method = "updateFluidInteraction", at = @At(value = "MIXINEXTRAS:EXPRESSION", ordinal = 0))
-    private void preformSplash(CallbackInfoReturnable<Boolean> cir, @Local(name = "inWater") boolean inWater) {
-        subtleEffects$setLastTouchedFluid(ParticleSpawnUtil.preformSplash(inWater, false, subtleEffects$me, firstTick, isWater -> {
+    @Inject(method = "onEnterFluid", at = @At("HEAD"))
+    private void preformSplash(Holder<Fluid> fluid, CallbackInfo ci) {
+        ParticleSpawnUtil.preformSplash(fluid.is(FluidIds.WATER), false, subtleEffects$me, firstTick, isWater -> {
             if (isWater) {
                 subtleEffects$cancelNextWaterSplash();
             }
-        }, subtleEffects$me.getDeltaMovement().y(), subtleEffects$me.getY(), subtleEffects$me.blockPosition()));
+        }, subtleEffects$me.getDeltaMovement().y(), subtleEffects$me.getY(), subtleEffects$me.blockPosition());
     }
 
-    @Inject(method = "doWaterSplashEffect", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;floor(D)I"), cancellable = true)
+    @Inject(method = "doWaterSplashEffect", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;floor(F)I"), cancellable = true)
     private void cancelWaterSplash(CallbackInfo ci) {
         if (level().isClientSide() && subtleEffects$cancelWaterSplash) {
             ci.cancel();

@@ -88,7 +88,7 @@ public class Util {
     @Nullable
     public static ParticleOptions getCauldronParticle(BlockState state) {
         Fluid fluid = getCauldronFluid(state);
-        if (!fluid.isSame(Fluids.EMPTY)) {
+        if (!fluid.defaultFluidState().is(Fluids.EMPTY)) {
             return getParticleForFluid(fluid);
         }
         else if (state.is(Blocks.POWDER_SNOW_CAULDRON)) {

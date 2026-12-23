@@ -14,9 +14,6 @@ public interface EntityAccessor {
     @Invoker("playEntityOnFireExtinguishedSound")
     void playExtinguishedSound();
 
-    @Accessor("wasTouchingWater")
-    void subtleEffects$setTouchingWater(boolean touchingWater);
-
     @Accessor("firstTick")
     boolean subtleEffects$isFirstTick();
 }
