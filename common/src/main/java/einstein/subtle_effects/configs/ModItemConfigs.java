@@ -24,11 +24,9 @@ public class ModItemConfigs extends Config {
 
     public ConfigGroup axeGroup = new ConfigGroup("axe");
     public ValidatedBoolean axeStripParticles = new ValidatedBoolean();
-    public ValidatedCondition<ReplacedParticlesDisplayType> axeScrapeParticlesDisplayType
-            = ModConfigs.conditional(new ValidatedEnum<>(ReplacedParticlesDisplayType.DEFAULT), axeStripParticles);
+    public ValidatedEnum<ReplacedParticlesDisplayType> axeScrapeParticlesDisplayType = new ValidatedEnum<>(ReplacedParticlesDisplayType.DEFAULT);
     @ConfigGroup.Pop
-    public ValidatedCondition<ReplacedParticlesDisplayType> axeWaxOffParticlesDisplayType
-            = ModConfigs.conditional(new ValidatedEnum<>(ReplacedParticlesDisplayType.DEFAULT), axeStripParticles);
+    public ValidatedEnum<ReplacedParticlesDisplayType> axeWaxOffParticlesDisplayType = new ValidatedEnum<>(ReplacedParticlesDisplayType.DEFAULT);
 
     public boolean boneMealUsingParticles = true;
     public boolean flintAndSteelParticles = true;
